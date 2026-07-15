@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Corporate Palette" subtitle="Red · Yellow · Gray — the three corporate colors" viewport="700x150" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Corporate Colors</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .swatch { border-radius: 8px; padding: 14px; min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .name { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+  .hex { font-size: 12px; opacity: .85; letter-spacing: 0.04em; }
+  .pantones { font-size: 10.5px; opacity: .85; line-height: 1.4; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="swatch" style="background:#ED1C25; color:#fff;">
+      <div class="pantones">PMS 485 C · primary<br>C0 M100 Y100 K0<br>= BCOMS Impact Red</div>
+      <div class="meta"><span class="name">Red</span><span class="hex">#ED1C25</span></div>
+    </div>
+    <div class="swatch" style="background:#FFD200; color:#58595B;">
+      <div class="pantones">PMS 116 C · accent<br>C0 M16 Y100 K0 (corrected)<br>&nbsp;</div>
+      <div class="meta"><span class="name">Yellow</span><span class="hex">#FFD200</span></div>
+    </div>
+    <div class="swatch" style="background:#C9CBCC; color:#58595B;">
+      <div class="pantones">PMS 421 C · support<br>C0 M0 Y0 K27<br>alt: Metallic Silver</div>
+      <div class="meta"><span class="name">Gray</span><span class="hex">#C9CBCC</span></div>
+    </div>
+  </div>
+</body>
+</html>

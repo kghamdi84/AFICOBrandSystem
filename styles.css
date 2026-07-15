@@ -1,0 +1,3 @@
+/* AFICO Design System — global CSS entry point.
+   Everything consumers need is reachable from here. */
+@import "./tokens/colors_and_type.css";

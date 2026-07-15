@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- @dsCard group="Slides" name="Slide · Content" subtitle="Four-column grid, lowercase headings, red rules" viewport="1280x720" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Content Slide</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  .slide { position: relative; width: 1280px; height: 720px; background: #fff; box-sizing: border-box; padding: 72px 96px; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; }
+  .col h3 { font-size: 26px; margin: 0 0 12px; }
+  .col p { font-size: 19px; line-height: 1.5; margin: 0; color: var(--afico-ink-2); }
+  .rule { height: 4px; width: 48px; background: var(--afico-red); margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="slide" data-screen-label="Content">
+  <div class="eyebrow" style="font-size:18px; margin-bottom:14px;">why glass wool</div>
+  <h2 style="margin:0; font-size:52px;">insulation that pays for itself</h2>
+  <div class="cols">
+    <div class="col"><div class="rule"></div><h3>thermal</h3><p>lower heat transfer across the envelope cuts cooling loads in the Gulf climate.</p></div>
+    <div class="col"><div class="rule" style="background:var(--afico-yellow)"></div><h3>acoustic</h3><p>sound absorption for offices, hotels and mechanical rooms.</p></div>
+    <div class="col"><div class="rule" style="background:var(--afico-gray)"></div><h3>fire safety</h3><p>non-combustible material, tested to international standards.</p></div>
+    <div class="col"><div class="rule"></div><h3>local</h3><p>manufactured in Dammam since 1982, delivered across the region.</p></div>
+  </div>
+  <div style="position:absolute; left:96px; bottom:44px; font-size:15px; color:var(--afico-ink-3);">AFICO · corporate overview · 07</div>
+</div>
+</body>
+</html>

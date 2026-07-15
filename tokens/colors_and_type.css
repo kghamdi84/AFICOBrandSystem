@@ -1,0 +1,169 @@
+/* ───────────────────────────────────────────────────────────────
+   AFICO — Arabian Fiberglass Insulation Company Ltd.
+   Colors & Type · Sibling brand in the GIG Group Design System
+   Source: AFICO Brand Guidelines v1, May 2008 (legacy-corrected)
+   Fonts: group system convention (Tahoma / Verdana) — the 2008
+   licensed faces (Dax, A Xt Manal) are not shipped. See readme.
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── Neo Sans Arabic — brand face (EN + AR), 6 weights ────────── */
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Black.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans Arabic"; src: url("../fonts/NeoSansArabic-Ultra.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans"; src: url("../fonts/NeoSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  /* ── Corporate colors (sampled from master artwork; Pantone print refs) ── */
+  --afico-red:      #ED1C25;   /* PMS 485 C  — primary. Same value as BCOMS Impact Red. */
+  --afico-yellow:   #FFD200;   /* PMS 116 C  — accent  */
+  --afico-gray:     #C9CBCC;   /* PMS 421 C  — support */
+
+  /* ── Derivatives (digital-only, not in the 2008 manual) ────── */
+  --afico-red-dark:   #C0151B; /* hover / pressed / links */
+  --afico-red-deep:   #8F1015; /* dark-red text on red fields (uniform spec) */
+  --afico-red-08:     #FDE8E9; /* faint red wash */
+  --afico-yellow-15:  #FFF8D9; /* faint yellow wash */
+  --afico-gray-40:    #E9EAEA; /* light support fill */
+  --afico-gray-20:    #F4F5F5; /* faintest support fill */
+
+  /* ── Editorial + neutrals (from the manual's own layouts) ──── */
+  --afico-text:     #58595B;   /* headings & body — editorial gray, not a brand color */
+  --afico-ink-2:    #77797B;   /* secondary text */
+  --afico-ink-3:    #97999B;   /* tertiary / metadata */
+  --afico-line:     #E2E3E4;   /* hairline / divider */
+  --afico-surface:  #FFFFFF;
+  --afico-surface-alt: #F7F7F8;
+  --afico-paper:    #FBFBFC;
+
+  /* ── Secondary (from afico.com.sa website) ──────────────────── */
+  --afico-blue-dark:     #072135; /* dark blue secondary — confirmed from supplied swatch 2026-07-15 */
+
+  /* ── Legacy functional (2008 literature spec — SUPERSEDED) ──── */
+  /* The approved datasheet design (2025 FDW sheet) uses the red/yellow
+     header system; the blue band is retired. Kept for reference only. */
+  --afico-lit-blue:      #00ADEE;
+  --afico-lit-blue-tint: #99DEF8;
+
+  /* ── Semantic ───────────────────────────────────────────────── */
+  --bg:             var(--afico-surface);
+  --fg:             var(--afico-text);
+  --fg-muted:       var(--afico-ink-3);
+  --accent:         var(--afico-red);
+  --accent-2:       var(--afico-yellow);
+  --link:           var(--afico-red-dark);
+  --border:         var(--afico-line);
+  --border-on-dark: rgba(255,255,255,0.24);
+
+  /* ── Type families — Neo Sans Arabic (EN + AR), files shipped in fonts/ ── */
+  --font-display:   "Neo Sans Arabic", "Neo Sans", "Tahoma", "Verdana", system-ui, sans-serif;
+  --font-body:      "Neo Sans Arabic", "Neo Sans", "Tahoma", "Verdana", system-ui, sans-serif;
+  --font-arabic:    "Neo Sans Arabic", "Tahoma", "Geeza Pro", "Segoe UI", sans-serif;
+  --font-system:    "Tahoma", "Verdana", system-ui, sans-serif;
+
+  /* ── Type scale (16px base) ─────────────────────────────────── */
+  --fs-12: 0.75rem;  --fs-14: 0.875rem; --fs-16: 1rem;
+  --fs-18: 1.125rem; --fs-20: 1.25rem;  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;  --fs-32: 2rem;     --fs-40: 2.5rem;
+  --fs-48: 3rem;     --fs-56: 3.5rem;   --fs-72: 4.5rem;
+  --fs-96: 6rem;
+
+  /* ── Spacing (4px grid) ─────────────────────────────────────── */
+  --s-2: 2px;  --s-4: 4px;   --s-6: 6px;   --s-8: 8px;
+  --s-12: 12px; --s-16: 16px; --s-20: 20px; --s-24: 24px;
+  --s-32: 32px; --s-40: 40px; --s-48: 48px; --s-64: 64px;
+  --s-96: 96px;
+
+  /* ── Radii (group convention) ───────────────────────────────── */
+  --r-0: 0px; --r-2: 2px; --r-4: 4px; --r-8: 8px; --r-12: 12px;
+  --r-16: 16px; --r-pill: 999px;
+
+  /* ── Elevation (neutral gray-cast, not teal) ────────────────── */
+  --shadow-1: 0 1px 2px rgba(60,61,62,.07), 0 1px 1px rgba(60,61,62,.05);
+  --shadow-2: 0 4px 14px rgba(60,61,62,.09), 0 2px 4px rgba(60,61,62,.05);
+  --shadow-3: 0 18px 40px rgba(60,61,62,.16), 0 6px 12px rgba(60,61,62,.06);
+  --shadow-glow-yellow: 0 0 0 4px rgba(255,210,0,.4);
+
+  /* ── Motion (group convention) ──────────────────────────────── */
+  --ease-standard: cubic-bezier(.2,.6,.2,1);
+  --ease-emphasised: cubic-bezier(.2,.8,0,1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+html { color: var(--fg); background: var(--bg); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  line-height: 1.2;   /* 120% — the manual's stated good average */
+  color: var(--fg);
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--afico-red); text-decoration: underline; }
+
+/* ── Semantic typography ──────────────────────────────────────
+   2008 spec: headlines Dax Medium/Bold, body Dax Light/Regular.
+   Mapped to system weights: headlines 700, body 400.
+   Casing: prefer lower case; capitals only where grammar requires. */
+
+.afico-display, h1.afico, .afico-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--afico-text);
+}
+h1, .h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-48); line-height: 1.1;  letter-spacing: -0.008em; color: var(--afico-text); }
+h2, .h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -0.005em; color: var(--afico-text); }
+h3, .h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-24); line-height: 1.2;  color: var(--afico-text); }
+h4, .h4 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-18); line-height: 1.25; color: var(--afico-text); }
+
+.eyebrow {                 /* lowercase per tone-of-voice rules */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-14);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--afico-red);
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--afico-text);
+  text-wrap: pretty;
+}
+.lead { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-20); line-height: 1.45; color: var(--afico-text); }
+.numeral, .num-bold { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+small, .small, .meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-12);
+  color: var(--afico-ink-3);
+  letter-spacing: 0.02em;
+}
+
+.ar { font-family: var(--font-arabic); direction: rtl; }
+
+.tagline {                 /* "Saving energy for a clean environment" */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-24);
+  line-height: 1.25;
+  color: var(--afico-text);
+}
+.tagline em { font-style: normal; color: var(--afico-red); }
+
+/* ── On-color variants ────────────────────────────────────────── */
+.on-red, .on-red p, .on-red h1, .on-red h2, .on-red h3, .on-red h4 { color: #FFFFFF; }
+.on-red .eyebrow { color: var(--afico-yellow); }
+.on-yellow, .on-yellow p, .on-yellow h1, .on-yellow h2, .on-yellow h3, .on-yellow h4 { color: var(--afico-text); }
+
+/* Slides set their own colors per layout. */
+.slide h1, .slide h2, .slide h3, .slide h4, .slide p { color: inherit; }

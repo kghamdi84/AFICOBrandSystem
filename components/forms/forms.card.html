@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Forms" subtitle="Input · select · checkbox · radio · switch" viewport="700x300" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Form Components</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style> body { margin: 0; padding: 18px 20px; background: #fff; } </style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+async function aficoLoad(files, names) {
+  try {
+    await new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = "../../_ds_bundle.js"; s.onload = res; s.onerror = res;
+      document.head.appendChild(s);
+    });
+  } catch (e) {}
+  const safe = (v) => { try { return v && typeof v === "object" && names.every((n) => typeof v[n] === "function"); } catch (e) { return false; } };
+  let found; try { found = Object.values(window).find(safe); } catch (e) {}
+  if (found) return found;
+  let src = "";
+  for (const f of files) {
+    const t = await (await fetch(f)).text();
+    src += t.replace(/^import .*$/gm, "").replace(/^export /gm, "") + "\n";
+  }
+  const code = Babel.transform(src, { presets: [["react", { runtime: "classic" }]] }).code;
+  const ns = {};
+  new Function("React", "useState", "__ns", code + "\n" + names.map((n) => "__ns." + n + "=" + n + ";").join(""))(React, React.useState, ns);
+  return ns;
+}
+(async () => {
+  const NS = await aficoLoad(
+    ["Input.jsx", "Select.jsx", "Checkbox.jsx", "Radio.jsx", "Switch.jsx"],
+    ["Input", "Select", "Checkbox", "Radio", "Switch"]
+  );
+  const poll = setInterval(() => {
+    if (window.__renderDemo) { clearInterval(poll); window.__renderDemo(NS); }
+  }, 30);
+})();
+</script>
+<script type="text/babel">
+window.__renderDemo = (NS) => {
+  const { Input, Select, Checkbox, Radio, Switch } = NS;
+  function Demo() {
+    const [v, setV] = React.useState("fsk");
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px 20px", alignItems: "start" }}>
+        <Input label="project name" hint="as it appears on the order" defaultValue="King Salman Park — phase 2" />
+        <Select label="product line" options={["glass wool blanket", "pipe sections", "boards"]} />
+        <Input label="contact email" error="enter a valid address" defaultValue="site-office@" />
+        <div style={{ display: "grid", gap: 10 }}>
+          <Radio options={[{ value: "fsk", label: "facing: FSK" }, { value: "un", label: "unfaced" }]} value={v} onChange={setV} />
+          <Checkbox label="include Arabic datasheet" defaultChecked />
+          <Switch label="notify on dispatch" defaultChecked />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+};
+</script>
+</body>
+</html>

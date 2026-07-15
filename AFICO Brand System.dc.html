@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @font-face { font-family: "Neo Sans Arabic"; src: url("fonts/NeoSansArabic-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+    @font-face { font-family: "Neo Sans Arabic"; src: url("fonts/NeoSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Neo Sans Arabic"; src: url("fonts/NeoSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Neo Sans Arabic"; src: url("fonts/NeoSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    body { margin: 0; background: #F4F5F5; font-family: "Neo Sans Arabic", Tahoma, Verdana, system-ui, sans-serif; color: #58595B; }
+    a { color: #C0151B; text-decoration: none; }
+    a:hover { color: #ED1C25; text-decoration: underline; }
+  </style>
+</helmet>
+
+<div style="max-width: 1180px; margin: 0 auto; padding: 48px 40px 96px;">
+
+  <!-- ── Header ── -->
+  <header data-screen-label="Header" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 12px;">
+    <div>
+      <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.06em; color: #ED1C25; text-transform: lowercase;">brand design system · for review</div>
+      <h1 style="margin: 8px 0 0; font-weight: 700; font-size: 44px; line-height: 1.08; color: #58595B;">AFICO</h1>
+      <div style="margin-top: 6px; font-size: 15px; color: #77797B;">Arabian Fiberglass Insulation Company Ltd. · GIG Group · v0.3</div>
+    </div>
+    <img src="assets/logo/AFICO_Logo_EN.png" alt="AFICO logo" style="width: 190px; height: auto;">
+  </header>
+  <div style="height: 4px; background: linear-gradient(to right, #ED1C25 0 33.4%, #FFD200 33.4% 66.7%, #C9CBCC 66.7% 100%); border-radius: 2px; margin-bottom: 40px;"></div>
+
+  <!-- ── 1 · Corporate colors ── -->
+  <section data-screen-label="Colors" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">1 · corporate colors</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">Three corporate colors for floods, locked to the approved chips (PMS 485 C / 116 C / 421 C), plus the dark blue secondary from the website.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px;">
+      <div style="background: #ED1C25; color: #fff; border-radius: 10px; padding: 18px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-size: 12px; line-height: 1.5; opacity: .9;">PMS 485 C · primary<br>= BCOMS Impact Red</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; font-size: 17px;">Red</span><span style="font-size: 13px;">#ED1C25</span></div>
+      </div>
+      <div style="background: #FFD200; color: #58595B; border-radius: 10px; padding: 18px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-size: 12px; line-height: 1.5; opacity: .85;">PMS 116 C · accent</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; font-size: 17px;">Yellow</span><span style="font-size: 13px;">#FFD200</span></div>
+      </div>
+      <div style="background: #C9CBCC; color: #58595B; border-radius: 10px; padding: 18px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-size: 12px; line-height: 1.5; opacity: .85;">PMS 421 C · support<br>alt: Metallic Silver (print)</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; font-size: 17px;">Gray</span><span style="font-size: 13px;">#C9CBCC</span></div>
+      </div>
+      <div style="background: #072135; color: #fff; border-radius: 10px; padding: 18px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="font-size: 12px; line-height: 1.5; opacity: .9;">secondary · confirmed</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-weight: 700; font-size: 17px;">Dark Blue</span><span style="font-size: 13px;">#072135</span></div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 14px;">
+      <sc-for list="{{ derivatives }}" as="d" hint-placeholder-count="8">
+        <div>
+          <div style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); background: {{ d.hex }};"></div>
+          <div style="font-size: 10.5px; color: #77797B; margin-top: 5px; line-height: 1.35;"><b style="color: #58595B;">{{ d.name }}</b><br>{{ d.hex }} · {{ d.use }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ── 2 · Typography ── -->
+  <section data-screen-label="Typography" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">2 · typography</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">Brand face: Neo Sans Arabic for English and Arabic — 6 weights shipped in fonts/ (this page renders in it). Headlines 700, body 400, leading 120% average. Prefer lower case.</p>
+    <div style="background: #fff; border: 1px solid #E2E3E4; border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px;">
+      <div>
+        <div style="font-size: 10.5px; color: #97999B; letter-spacing: .04em; margin-bottom: 3px;">display · 56/1.05 · 700</div>
+        <div style="font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.01em; color: #58595B;">saving energy for a clean environment</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div>
+          <div style="font-size: 10.5px; color: #97999B; letter-spacing: .04em; margin-bottom: 3px;">h2 · 32 / eyebrow · 14 lowercase red</div>
+          <div style="font-weight: 700; font-size: 13px; letter-spacing: .06em; color: #ED1C25;">thermal performance</div>
+          <div style="font-weight: 700; font-size: 32px; line-height: 1.15; color: #58595B; margin-top: 4px;">glass wool, made in Dammam</div>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; color: #97999B; letter-spacing: .04em; margin-bottom: 3px;">body 16/1.5 · arabic matched to english sizing</div>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #58595B;">AFICO glass wool reduces heat transfer across the building envelope, cutting cooling loads and energy costs.</p>
+          <p dir="rtl" style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #58595B; font-family: 'Neo Sans Arabic', Tahoma, 'Geeza Pro', 'Segoe UI', sans-serif;">توفير الطاقة من أجل بيئة نظيفة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3 · Logo ── -->
+  <section data-screen-label="Logo" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">3 · logo</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">The English lockup is the primary logo (confirmed). Approved artwork only — never adjust, stretch, or recolor. Min 150px on screen; clear space = one grid module. Runs clean: no JV attribution line.</p>
+    <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px;">
+      <div style="background: #fff; border: 1px solid #E2E3E4; border-radius: 10px; min-height: 140px; display: flex; align-items: center; justify-content: center; padding: 20px;"><img src="assets/logo/AFICO_Logo_EN.png" alt="AFICO on white" style="width: 100%; max-width: 240px;"></div>
+      <div style="background: #F4F5F5; border-radius: 10px; min-height: 140px; display: flex; align-items: center; justify-content: center; padding: 20px;"><img src="assets/logo/AFICO_Logo_EN.png" alt="AFICO on neutral" style="width: 100%; max-width: 170px;"></div>
+      <div style="background: #000; border-radius: 10px; min-height: 140px; display: flex; align-items: center; justify-content: center; padding: 20px;"><img src="assets/logo/AFICO_Logo_EN.png" alt="AFICO on black" style="width: 100%; max-width: 170px;"></div>
+    </div>
+  </section>
+
+  <!-- ── 4 · Arcs device ── -->
+  <section data-screen-label="Arcs" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">4 · graphic element — the arcs</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">Official artwork from the brand guidelines (§2 Brand Mark — Usage Variations, "Disassembly"): the logo's signature arcs in their disassembled state form the basis for AFICO's communications, used as flat icon or layered tonal compositions.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+      <div style="border-radius: 10px; background: #fff; border: 1px solid #E2E3E4; height: 170px; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <img src="assets/brand/arcs-disassembled.png" alt="Disassembled arcs icon" style="max-height: 130px; max-width: 100%;">
+      </div>
+      <div style="border-radius: 10px; overflow: hidden; border: 1px solid #E2E3E4; height: 170px;">
+        <img src="assets/brand/arcs-tonal-gray.png" alt="Arcs — gray tonal composition" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div style="border-radius: 10px; overflow: hidden; height: 170px;">
+        <img src="assets/brand/arcs-tonal-red.png" alt="Arcs — red tonal composition" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 6px; font-size: 11px; color: #97999B;">
+      <div>disassembled icon</div><div>tonal overlay · gray field</div><div>tonal overlay · red field</div>
+    </div>
+  </section>
+
+  <!-- ── 5 · Components ── -->
+  <section data-screen-label="Components" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">5 · UI components</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">Digital primitives authored from the foundations (the 2008 manual defines print only). Red = primary action; yellow = focus ring; 12/8/4px radii.</p>
+    <div style="background: #fff; border: 1px solid #E2E3E4; border-radius: 12px; padding: 24px 28px; display: grid; gap: 18px;">
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button style="font-family: inherit; font-weight: 700; font-size: 14px; color: #fff; background: #ED1C25; border: none; border-radius: 8px; padding: 0 18px; height: 40px; cursor: pointer;">request a quote</button>
+        <button style="font-family: inherit; font-weight: 700; font-size: 14px; color: #58595B; background: #F4F5F5; border: none; border-radius: 8px; padding: 0 18px; height: 40px; cursor: pointer;">download</button>
+        <button style="font-family: inherit; font-weight: 700; font-size: 14px; color: #C0151B; background: transparent; border: 1px solid #ED1C25; border-radius: 8px; padding: 0 18px; height: 40px; cursor: pointer;">view datasheet</button>
+        <button style="font-family: inherit; font-weight: 700; font-size: 14px; color: #58595B; background: transparent; border: none; border-radius: 8px; padding: 0 18px; height: 40px; cursor: pointer;">cancel</button>
+        <button disabled style="font-family: inherit; font-weight: 700; font-size: 14px; color: #fff; background: #ED1C25; border: none; border-radius: 8px; padding: 0 18px; height: 40px; opacity: .38;">disabled</button>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <span style="font-weight: 700; font-size: 12px; color: #fff; background: #ED1C25; border-radius: 999px; padding: 4px 11px;">out of stock</span>
+        <span style="font-weight: 700; font-size: 12px; color: #58595B; background: #FFD200; border-radius: 999px; padding: 4px 11px;">in production</span>
+        <span style="font-weight: 700; font-size: 12px; color: #58595B; background: #E9EAEA; border-radius: 999px; padding: 4px 11px;">archived</span>
+        <span style="font-size: 12px; color: #58595B; background: #F4F5F5; border: 1px solid #E2E3E4; border-radius: 4px; padding: 3px 9px;">ducts</span>
+        <span style="font-size: 12px; color: #58595B; background: #F4F5F5; border: 1px solid #E2E3E4; border-radius: 4px; padding: 3px 9px;">pipe sections ×</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">project name</div>
+          <div style="height: 40px; border: 1px solid #E2E3E4; border-radius: 4px; display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: #58595B;">King Salman Park — phase 2</div>
+          <div style="font-size: 12px; color: #97999B; margin-top: 5px;">as it appears on the order</div>
+        </div>
+        <div style="display: flex; gap: 24px; border-bottom: 1px solid #E2E3E4; font-size: 14px;">
+          <div style="padding: 10px 2px; font-weight: 700; color: #58595B; border-bottom: 2px solid #ED1C25; margin-bottom: -1px;">specifications</div>
+          <div style="padding: 10px 2px; color: #77797B;">documents</div>
+          <div style="padding: 10px 2px; color: #77797B;">certificates</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6 · Applications ── -->
+  <section data-screen-label="Applications" style="margin-bottom: 48px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">6 · applications</h2>
+    <p style="margin: 0 0 18px; font-size: 14px; color: #77797B; max-width: 720px;">Slide system (white + one red flood + yellow close), A4 letterhead, and the technical datasheet rebuilt to the approved FDW design: red title block + yellow logo band, certification rail, red section headings. The 2008 blue band is retired. Open each full-size:</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-size: 13px;">
+      <a href="slides/01-title.html" style="display: block; background: #fff; border: 1px solid #E2E3E4; border-radius: 10px; padding: 16px;">
+        <b style="color: #58595B;">slides</b><br>title · section · content · stats · thanks
+        <div style="margin-top: 12px; display: flex; gap: 6px;"><span style="width: 34px; height: 22px; background: #fff; border: 1px solid #E2E3E4; border-radius: 3px;"></span><span style="width: 34px; height: 22px; background: #ED1C25; border-radius: 3px;"></span><span style="width: 34px; height: 22px; background: #FFD200; border-radius: 3px;"></span></div>
+      </a>
+      <a href="ui_kits/stationery/letterhead.html" style="display: block; background: #fff; border: 1px solid #E2E3E4; border-radius: 10px; padding: 16px;">
+        <b style="color: #58595B;">letterhead (A4)</b><br>approved design applied as-is: bilingual footer, real entity data, GIG endorsement
+        <div style="margin-top: 12px; width: 34px; height: 46px; background: #fff; border: 1px solid #E2E3E4; border-radius: 3px; position: relative; overflow: hidden;"><span style="position: absolute; left: -8px; bottom: -8px; width: 18px; height: 18px; border-radius: 50%; background: #ED1C25;"></span></div>
+      </a>
+      <a href="ui_kits/literature/datasheet.html" style="display: block; background: #fff; border: 1px solid #E2E3E4; border-radius: 10px; padding: 16px;">
+        <b style="color: #58595B;">technical datasheet (FDW) · approved final</b><br>2b header · full 15-mark certification rail · 4a footer
+        <div style="margin-top: 12px; width: 34px; height: 46px; border: 1px solid #E2E3E4; border-radius: 3px; overflow: hidden; display: grid; grid-template-columns: 2fr 1fr;"><span style="background: #ED1C25; height: 12px; grid-column: 1;"></span><span style="background: #FFD200; height: 12px;"></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── 7 · Rules & caveats ── -->
+  <section data-screen-label="Rules" style="margin-bottom: 24px;">
+    <h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #58595B;">7 · binding rules &amp; open items</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; font-size: 13.5px; line-height: 1.6;">
+      <div style="background: #fff; border: 1px solid #E2E3E4; border-radius: 10px; padding: 18px 20px;">
+        <b style="color: #ED1C25;">binding (IPO / legacy corrections)</b>
+        <ul style="margin: 8px 0 0; padding-left: 18px; color: #58595B;">
+          <li>never reproduce the JV attribution line under the logo</li>
+          <li>never reuse 2008 entity data — placeholders until CC Studio confirms</li>
+          <li>three corporate colors for floods; dark blue #072135 secondary</li>
+          <li>English logo is the primary lockup</li>
+          <li>prefer lower case; no hard sell, no jargon, no exclamation marks</li>
+          <li>Arabic always matched to English sizing</li>
+        </ul>
+      </div>
+      <div style="background: #FFF8D9; border: 1px solid #E2E3E4; border-radius: 10px; padding: 18px 20px;">
+        <b style="color: #58595B;">open items — need from you</b>
+        <ul style="margin: 8px 0 0; padding-left: 18px; color: #58595B;">
+          <li>none — all items resolved</li>
+        </ul>
+        <div style="margin-top: 10px; font-size: 12px; color: #77797B;">confirmed: dark blue #072135 · slogan "Saving energy for a clean environment" · English logo as primary · letterhead final · Neo Sans Arabic shipped · 15 certification marks in <a href="preview/certifications.html">assets/certifications/</a></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      derivatives: [
+        { name: "red-dark", hex: "#C0151B", use: "hover/link" },
+        { name: "red-deep", hex: "#8F1015", use: "on red" },
+        { name: "red-08", hex: "#FDE8E9", use: "wash" },
+        { name: "yellow-15", hex: "#FFF8D9", use: "wash" },
+        { name: "gray-40", hex: "#E9EAEA", use: "fill" },
+        { name: "gray-20", hex: "#F4F5F5", use: "fill" },
+        { name: "text", hex: "#58595B", use: "editorial" },
+        { name: "blue-dark", hex: "#072135", use: "secondary" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

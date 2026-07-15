@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Feedback" subtitle="Dialog · toast · tooltip" viewport="700x300" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Feedback Components</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style> body { margin: 0; padding: 18px 20px; background: #fff; } </style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+async function aficoLoad(files, names) {
+  try {
+    await new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = "../../_ds_bundle.js"; s.onload = res; s.onerror = res;
+      document.head.appendChild(s);
+    });
+  } catch (e) {}
+  const safe = (v) => { try { return v && typeof v === "object" && names.every((n) => typeof v[n] === "function"); } catch (e) { return false; } };
+  let found; try { found = Object.values(window).find(safe); } catch (e) {}
+  if (found) return found;
+  let src = "";
+  for (const f of files) {
+    const t = await (await fetch(f)).text();
+    src += t.replace(/^import .*$/gm, "").replace(/^export /gm, "") + "\n";
+  }
+  const code = Babel.transform(src, { presets: [["react", { runtime: "classic" }]] }).code;
+  const ns = {};
+  new Function("React", "useState", "__ns", code + "\n" + names.map((n) => "__ns." + n + "=" + n + ";").join(""))(React, React.useState, ns);
+  return ns;
+}
+(async () => {
+  const NS = await aficoLoad(
+    ["../core/Button.jsx", "Dialog.jsx", "Toast.jsx", "Tooltip.jsx"],
+    ["Dialog", "Toast", "Tooltip"]
+  );
+  const poll = setInterval(() => {
+    if (window.__renderDemo) { clearInterval(poll); window.__renderDemo(NS); }
+  }, 30);
+})();
+</script>
+<script type="text/babel">
+window.__renderDemo = (NS) => {
+  const { Dialog, Toast, Tooltip } = NS;
+  function Demo() {
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 18, alignItems: "start" }}>
+        <div style={{ display: "grid", gap: 10 }}>
+          <Toast tone="neutral">order saved as draft</Toast>
+          <Toast tone="success" onDismiss={() => {}}>datasheet exported</Toast>
+          <Toast tone="error" onDismiss={() => {}}>dispatch failed — retry</Toast>
+          <div style={{ marginTop: 6 }}>
+            <Tooltip text="thermal conductivity, W/mK">
+              <span style={{ borderBottom: "1px dotted var(--afico-ink-3)", fontSize: 14, cursor: "help" }}>λ value (hover)</span>
+            </Tooltip>
+          </div>
+        </div>
+        <div style={{ position: "relative", transform: "translateZ(0)", height: 240, overflow: "hidden", borderRadius: 8 }}>
+          <Dialog open title="delete draft?" confirmLabel="delete" onConfirm={() => {}} onCancel={() => {}}>
+            The draft order and its attachments will be removed. This cannot be undone.
+          </Dialog>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+};
+</script>
+</body>
+</html>

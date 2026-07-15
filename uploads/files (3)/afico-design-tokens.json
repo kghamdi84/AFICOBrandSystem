@@ -1,0 +1,194 @@
+{
+  "designSystem": {
+    "name": "GIG Group Design System",
+    "version": "0.3.0",
+    "status": "in-progress",
+    "brandsIncluded": ["gig", "bcoms", "afico"],
+    "brandsPending": ["srw"],
+    "lastUpdated": "2026-07-12",
+    "architecture": "house-of-brands",
+    "notes": "AFICO added from the 2008 brand manual (pre-GIG era source). Merge instruction: copy the 'afico' node below into the existing master token file, update brandsIncluded/brandsPending and version there, then discard this wrapper.",
+    "brands": {
+      "afico": {
+        "meta": {
+          "legalName": "Arabian Fiberglass Insulation Company Ltd.",
+          "shortName": "AFICO",
+          "established": 1981,
+          "source": "AFICO Brand Guidelines Version 1, May 2008",
+          "sourceEra": "pre-GIG (2007 rebrand under previous ownership)",
+          "currentArtworkAuthority": "GIG Corporate Communications Studio entity records",
+          "ipoContextRules": [
+            "Never reproduce the 2008 JV attribution lockup line naming the former parent entity",
+            "Never reuse 2008 entity data (capital, CR, addresses, emails); pull current values from CC Studio",
+            "Affiliation and partner logo strips from 2008 are deprecated pending current approvals",
+            "25th anniversary silver jubilee seal is retired"
+          ]
+        },
+        "colors": {
+          "brand": {
+            "red": {
+              "role": "primary",
+              "pantone": "PMS 485 C",
+              "cmykProcess": [0, 100, 100, 0],
+              "hex": "#ED1C24",
+              "hexPantoneOfficial": "#DA291C",
+              "provenance": "hex sampled from master logo artwork in source PDF; manual's own RGB/HEX columns are unfilled placeholders",
+              "verify": true,
+              "note": "identical to bcoms.impactRed for shared process-red production"
+            },
+            "yellow": {
+              "role": "accent",
+              "pantone": "PMS 116 C",
+              "cmykProcessAsPrinted2008": [0, 16, 20, 0],
+              "cmykProcessCorrected": [0, 16, 100, 0],
+              "hex": "#FFD200",
+              "hexPantoneOfficial": "#FFCD00",
+              "provenance": "printed CMYK in the 2008 manual is a misprint (pale cream); swatch and artwork render full yellow; hex sampled from artwork",
+              "verify": true
+            },
+            "gray": {
+              "role": "support",
+              "pantone": "PMS 421 C",
+              "pantoneAlternative": "Metallic Silver",
+              "cmykProcess": [0, 0, 0, 27],
+              "hex": "#C9CBCC",
+              "hexPantoneOfficial": "#B2B4B2",
+              "provenance": "hex sampled from artwork render of the K27 build",
+              "verify": true
+            }
+          },
+          "editorial": {
+            "textGray": {
+              "hex": "#58595A",
+              "role": "headings and body text in 2008 layouts, not a brand color"
+            }
+          },
+          "functional": {
+            "literatureBlue": {
+              "hex": "#00ADEE",
+              "cmykProcess": [100, 0, 0, 0],
+              "tintBandHex": "#99DEF8",
+              "scope": "product literature only: mandatory blue band and dotted lines at top of datasheet and brochure pages"
+            }
+          },
+          "finishes": {
+            "silverFoil": {
+              "status": "permitted special production finish",
+              "legacyUse": "25th anniversary seal (retired), folder and brochure covers"
+            }
+          }
+        },
+        "typography": {
+          "english": {
+            "family": "Dax",
+            "headline": ["Dax Medium", "Dax Bold"],
+            "body": ["Dax Light", "Dax Regular"],
+            "default": "Dax Light",
+            "licenseNote": "commercial face licensed in 2008; confirm current licensing or group system-font substitution",
+            "verify": true
+          },
+          "arabic": {
+            "family": "A Xt Manal",
+            "headline": ["A Xt Manal Regular", "A Xt Manal Bold"],
+            "body": ["A Xt Manal Regular", "A Xt Manal Bold"],
+            "displayException": {
+              "family": "A Xt Diala",
+              "sizePt": 27,
+              "scope": "compliments slip Arabic title only",
+              "verify": true
+            },
+            "rule": "Arabic details always matched to English sizing in bilingual applications"
+          },
+          "setting": {
+            "leadingMinPct": 100,
+            "leadingMaxPct": 200,
+            "leadingDefaultPct": 120,
+            "forcedJustification": false,
+            "orphansWidows": "not allowed"
+          },
+          "referenceSizesPt": {
+            "cardNameDesignation": "7/10 Dax",
+            "cardDetails": ["6/7 Dax", "7/8 Dax"],
+            "letterheadAddress": "8/9 Dax",
+            "letterheadDetails": "6/7 Dax",
+            "complimentsTitle": "13 Dax",
+            "complimentsName": "8/9 Dax",
+            "complimentsAddress": "7.5/9.5 Dax",
+            "complimentsDetails": "6/9 Dax"
+          },
+          "groupSystemFontNote": "GIG-era group convention is Tahoma/Verdana system fonts; CC Studio embeds woff2. Resolve Dax vs system fonts at merge. verify: true"
+        },
+        "logo": {
+          "concept": "desert rose organism; mineral, organic, eco-friendly meets factual, technical; rounded forms create the signature AFICO arcs",
+          "variants": ["combined bilingual (primary)", "english-only", "arabic-only"],
+          "minSize": {
+            "printMm": [30, 4.9],
+            "screenPxWidth": 150
+          },
+          "clearSpace": {
+            "rule": "Y on all four sides",
+            "yDefinition": "one construction-grid module (equals desert rose icon width per diagram)",
+            "verify": true
+          },
+          "approvedBackgrounds": ["white", "neutral color field", "black field"],
+          "prohibited": ["re-arrangement", "distortion", "stretching", "recoloring", "effects"],
+          "exception": "animation for film or interactive media",
+          "deprecatedVariant": "lockup with owning-companies copy line below (legacy JV attribution, see meta.ipoContextRules)"
+        },
+        "graphicElements": {
+          "arcsDevice": {
+            "definition": "disassembled logo arcs as background device",
+            "colors": ["red", "yellow", "gray"],
+            "placement": "page corners and edges on stationery and literature; large watermark in form description areas; flexible position in advertising"
+          }
+        },
+        "grid": {
+          "columns": 4,
+          "scope": "all portrait-format literature and advertising applications"
+        },
+        "applications": {
+          "letterhead": { "sizeMm": [210, 297], "logoTopOffsetCm": 0.95, "variations": 4 },
+          "continuationSheet": { "logoTopOffsetCm": 0.74, "variations": 4 },
+          "envelopeDL": { "sizeCm": [22.1, 11.1], "logoOffsetCm": 0.96 },
+          "envelopeA4": { "logoTopOffsetCm": 1.0 },
+          "complimentsSlip": { "sizeCm": [22, 10] },
+          "businessCard": {
+            "variationsPerLanguage": 4,
+            "languages": ["en", "ar"],
+            "dimensions": "not credibly stated in source (diagram carries A4 values in error); CC Studio artwork governs",
+            "verify": true
+          },
+          "forms": ["invoice", "packing list / delivery note", "credit application"],
+          "literaturePrintSpecs2008": {
+            "brochureAndFolder": "350gsm art glossy, 4c + gloss lamination + silver foil outer",
+            "datasheets": "170gsm art glossy, 4c",
+            "applicationForm": "200gsm matt art, 4c + glossy varnish"
+          },
+          "advertising": {
+            "logoPosition": "top of page",
+            "rollupBlockBackgrounds": ["red", "gray", "yellow"],
+            "exhibitPanels": "centralized logo mid-panel"
+          },
+          "uniform": {
+            "coverall": "red; logo left chest pocket; arcs icon left sleeve; dark red AFICO name right sleeve (ar or en)",
+            "softCap": "red with logo",
+            "hardHat": "red with icon design"
+          }
+        },
+        "toneOfVoice": {
+          "principles": ["very clear", "concise", "easily understood"],
+          "avoid": ["hard sell", "jargon", "long complicated sentences", "excessive footnotes and small print", "unnecessary abbreviations", "over-punctuation", "unnecessary capitals"],
+          "caseRule": "prefer lower case except where grammar requires"
+        },
+        "brandFoundations": {
+          "values": ["Green", "Focused", "Professional", "Innovative", "Open"],
+          "personality": ["Genuine", "Caring", "Environmentally-friendly", "Professional"],
+          "promise": "Dedicated to a more energy-saving environment",
+          "slogan": "Saving energy for a clean environment",
+          "sloganVariantInSource": "Energy saving for a better future",
+          "sloganVerify": true
+        }
+      }
+    }
+  }
+}

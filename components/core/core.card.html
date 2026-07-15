@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Core" subtitle="Buttons · badges · tags · tabs · card" viewport="700x360" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Core Components</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style> body { margin: 0; padding: 18px 20px; background: #fff; } </style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Load components from the compiled bundle if present, else transpile the .jsx sources directly. */
+async function aficoLoad(files, names) {
+  try {
+    await new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = "../../_ds_bundle.js"; s.onload = res; s.onerror = res;
+      document.head.appendChild(s);
+    });
+  } catch (e) {}
+  const safe = (v) => { try { return v && typeof v === "object" && names.every((n) => typeof v[n] === "function"); } catch (e) { return false; } };
+  let found; try { found = Object.values(window).find(safe); } catch (e) {}
+  if (found) return found;
+  let src = "";
+  for (const f of files) {
+    const t = await (await fetch(f)).text();
+    src += t.replace(/^import .*$/gm, "").replace(/^export /gm, "") + "\n";
+  }
+  const code = Babel.transform(src, { presets: [["react", { runtime: "classic" }]] }).code;
+  const ns = {};
+  new Function("React", "useState", "__ns", code + "\n" + names.map((n) => "__ns." + n + "=" + n + ";").join(""))(React, React.useState, ns);
+  return ns;
+}
+(async () => {
+  const NS = await aficoLoad(
+    ["Button.jsx", "IconButton.jsx", "Card.jsx", "Badge.jsx", "Tag.jsx", "Tabs.jsx"],
+    ["Button", "IconButton", "Card", "Badge", "Tag", "Tabs"]
+  );
+  const poll = setInterval(() => {
+    if (window.__renderDemo) { clearInterval(poll); window.__renderDemo(NS); }
+  }, 30);
+})();
+</script>
+<script type="text/babel">
+window.__renderDemo = (NS) => {
+  const { Button, IconButton, Card, Badge, Tag, Tabs } = NS;
+  function Demo() {
+    return (
+      <div style={{ display: "grid", gap: 16 }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <Button variant="primary">request a quote</Button>
+          <Button variant="secondary">download</Button>
+          <Button variant="outline">view datasheet</Button>
+          <Button variant="ghost">cancel</Button>
+          <Button variant="primary" disabled>disabled</Button>
+          <IconButton label="more" variant="outline">…</IconButton>
+        </div>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <Badge tone="red">out of stock</Badge>
+          <Badge tone="yellow">in production</Badge>
+          <Badge tone="gray">archived</Badge>
+          <Badge tone="outline">rev 4</Badge>
+          <Tag>ducts</Tag>
+          <Tag onRemove={() => {}}>pipe sections</Tag>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, alignItems: "start" }}>
+          <div>
+            <Tabs items={[{ id: "s", label: "specifications" }, { id: "d", label: "documents" }, { id: "c", label: "certificates" }]} />
+          </div>
+          <Card eyebrow="thermal" title="Glass wool blanket" footer="datasheet · rev 4">
+            R-value up to 3.5 m²K/W at 100mm thickness.
+          </Card>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+};
+</script>
+</body>
+</html>

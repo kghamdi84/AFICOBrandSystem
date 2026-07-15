@@ -1,0 +1,319 @@
+/* ───────────────────────────────────────────────────────────────
+   Gulf Insulation Group — Colors & Type
+   Source: GIG Brand Guidelines (Figma) + Brand Usage Manual + PPTX Template
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── Webfonts ─────────────────────────────────────────────────── */
+/* Neo Sans Arabic — primary brand display & body for Latin (English) */
+@font-face {
+  font-family: "Neo Sans Arabic";
+  src: url("./fonts/NeoSansArabic-Light.ttf") format("truetype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Neo Sans Arabic";
+  src: url("./fonts/NeoSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Neo Sans Arabic";
+  src: url("./fonts/NeoSansArabic-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Neo Sans Arabic";
+  src: url("./fonts/NeoSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Neo Sans Arabic";
+  src: url("./fonts/NeoSansArabic-Black.ttf") format("truetype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Neo Sans Arabic Ultra";
+  src: url("./fonts/NeoSansArabic-Ultra.ttf") format("truetype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* 29lt Zawi — Arabic display family. */
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-Thin.ttf") format("truetype");
+  font-weight: 100; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-ExtraLight.ttf") format("truetype");
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-Light.ttf") format("truetype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "29LT Zawi";
+  src: url("./fonts/29LTZawi-Black.ttf") format("truetype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* Helvetica Neue — Latin secondary / substitute for "Neo Sans
+   Arabic" (the print spec) which the brand owner has not provided
+   font files for. Helvetica Neue covers the same neutral-humanist
+   territory; flag this substitution in the README.            */
+@font-face {
+  font-family: "Helvetica Neue GIG";
+  src: url("./fonts/HelveticaNeue-Light.otf") format("opentype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Helvetica Neue GIG";
+  src: url("./fonts/HelveticaNeue-Roman.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Helvetica Neue GIG";
+  src: url("./fonts/HelveticaNeue-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Helvetica Neue GIG";
+  src: url("./fonts/HelveticaNeue-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Helvetica Neue GIG";
+  src: url("./fonts/HelveticaNeue-Black.otf") format("opentype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* ── Tokens ───────────────────────────────────────────────────── */
+:root {
+  /* ── Brand colors (Pantone-mapped) ──────────────────────────── */
+  --gig-teal:        #003D44;   /* Pantone 7477 C / 3165 U  — primary */
+  --gig-green:       #48822A;   /* Pantone 2278 C / 370 U   — secondary */
+  --gig-lime:        #C1FA00;   /* Pantone 2297 C/U         — accent  */
+
+  /* ── Tinted derivatives (used in the Brand Usage Manual & PPTX) */
+  --gig-teal-95:     #02373D;   /* slide chrome bg */
+  --gig-teal-85:     #0E4A52;   /* card bg one step lighter */
+  --gig-teal-70:     #275C63;   /* hover on dark surfaces */
+  --gig-teal-15:     #C9DBDD;
+  --gig-teal-08:     #E8EFF0;   /* very faint wash */
+
+  --gig-green-soft:  #92B382;   /* secondary chart series */
+  --gig-green-tint:  #E6F9A5;   /* lightest data tint     */
+
+  /* ── Neutrals ──────────────────────────────────────────────── */
+  --gig-ink:         #02373D;   /* default text on light */
+  --gig-ink-2:       #2A4A4E;   /* secondary text on light */
+  --gig-ink-3:       #6E8386;   /* tertiary / metadata */
+  --gig-line:        #D7DEDF;   /* hairline / divider */
+  --gig-surface:     #FFFFFF;
+  --gig-surface-alt: #F5F7F7;
+  --gig-paper:       #FAFBFB;
+
+  /* ── Semantic ─────────────────────────────────────────────── */
+  --bg:              var(--gig-surface);
+  --bg-dark:         var(--gig-teal);
+  --fg:              var(--gig-ink);
+  --fg-on-dark:      #FFFFFF;
+  --fg-muted:        var(--gig-ink-3);
+  --accent:          var(--gig-lime);
+  --accent-strong:   var(--gig-green);
+  --link:            var(--gig-green);
+  --link-on-dark:    var(--gig-lime);
+  --border:          var(--gig-line);
+  --border-on-dark:  rgba(255,255,255,0.18);
+
+  /* ── Type families ────────────────────────────────────────── */
+  --font-display:    "Neo Sans Arabic", "Helvetica Neue GIG", "Tahoma", system-ui, sans-serif;
+  --font-body:       "Neo Sans Arabic", "Helvetica Neue GIG", "Tahoma", system-ui, sans-serif;
+  --font-arabic:     "29LT Zawi", "Tahoma", "Geeza Pro", sans-serif;
+  --font-system:     "Tahoma", "Verdana", system-ui, sans-serif; /* PPT/Word fallback per brand */
+
+  /* ── Type scale (16px base) ───────────────────────────────── */
+  --fs-12: 0.75rem;     --fs-14: 0.875rem;   --fs-16: 1rem;
+  --fs-18: 1.125rem;    --fs-20: 1.25rem;    --fs-24: 1.5rem;
+  --fs-28: 1.75rem;     --fs-32: 2rem;       --fs-40: 2.5rem;
+  --fs-48: 3rem;        --fs-56: 3.5rem;     --fs-72: 4.5rem;
+  --fs-96: 6rem;
+
+  /* ── Spacing (4px grid) ───────────────────────────────────── */
+  --s-2: 2px;  --s-4: 4px;  --s-6: 6px;   --s-8: 8px;
+  --s-12: 12px; --s-16: 16px; --s-20: 20px; --s-24: 24px;
+  --s-32: 32px; --s-40: 40px; --s-48: 48px; --s-64: 64px;
+  --s-96: 96px;
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --r-0: 0px;
+  --r-2: 2px;
+  --r-4: 4px;       /* fields */
+  --r-8: 8px;       /* buttons / chips */
+  --r-12: 12px;     /* cards */
+  --r-16: 16px;
+  --r-pill: 999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(0,61,68,.06), 0 1px 1px rgba(0,61,68,.04);
+  --shadow-2: 0 4px 14px rgba(0,61,68,.08), 0 2px 4px rgba(0,61,68,.04);
+  --shadow-3: 0 18px 40px rgba(0,61,68,.16), 0 6px 12px rgba(0,61,68,.06);
+  --shadow-glow-lime: 0 0 0 4px rgba(193,250,0,.35);
+
+  /* ── Brand-element gradient (the green ribbon)  ──────────── */
+  --gig-ribbon: linear-gradient(135deg, #C1FA00 0%, #48822A 65%, #2C5C19 100%);
+  --gig-deep-bg: radial-gradient(120% 80% at 80% 0%, #0E4A52 0%, #003D44 60%, #002A30 100%);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(.2,.6,.2,1);
+  --ease-emphasised: cubic-bezier(.2,.8,0,1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+}
+
+/* ── Semantic typography ─────────────────────────────────────── */
+
+html { color: var(--fg); background: var(--bg); }
+body { font-family: var(--font-body); font-size: var(--fs-16); line-height: 1.55; color: var(--fg); }
+
+/* Per brand spec (Latin Typeface Examples):
+   Headlines = Neo Sans Arabic Medium (500)
+   Subheads  = Neo Sans Arabic Medium (500)
+   Body      = Neo Sans Arabic Regular (400) / Light (300)
+   Numerals  = Neo Sans Arabic Bold (700) / Regular (400) / Light (300) */
+
+.gig-display,
+h1.gig, .gig-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: var(--gig-teal);
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-56);
+  line-height: 1.08;
+  letter-spacing: -0.003em;
+  color: var(--gig-teal);
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-40);
+  line-height: 1.12;
+  color: var(--gig-teal);
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-28);
+  line-height: 1.2;
+  color: var(--gig-teal);
+}
+h4, .h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-20);
+  line-height: 1.25;
+  color: var(--gig-teal);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-14);
+  letter-spacing: 0.04em;
+  text-transform: none;       /* the manual uses Title Case eyebrows */
+  color: var(--gig-green);
+}
+.section-num {                /* "3.2", "4.1.1" — green numerals      */
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--gig-green);
+  font-size: var(--fs-14);
+  letter-spacing: 0.02em;
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-weight: 400;       /* Regular per spec */
+  font-size: var(--fs-16);
+  line-height: 1.6;
+  color: var(--gig-ink);
+  text-wrap: pretty;
+}
+.body-light {            /* secondary paragraph weight per spec */
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--fs-16);
+  line-height: 1.6;
+  color: var(--gig-ink);
+}
+.lead {
+  font-family: var(--font-body);
+  font-weight: 500;       /* subhead / lead = Medium */
+  font-size: var(--fs-20);
+  line-height: 1.45;
+  color: var(--gig-ink);
+}
+.numeral, .num-bold {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.num-regular {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.num-light {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+small, .small, .meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-12);
+  color: var(--gig-ink-3);
+  letter-spacing: 0.02em;
+}
+
+.ar {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+.tagline {                    /* "Empowering Sustainability"          */
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-48);
+  line-height: 1.1;
+  color: var(--gig-green);
+}
+
+/* ── On-dark variants ─────────────────────────────────────── */
+.on-dark, .on-dark p, .on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 {
+  color: var(--fg-on-dark);
+}
+
+/* Slides set their own colors per layout — don't let global h1/h2 styling
+   override the slide's local color choice on dark backgrounds. */
+.slide h1, .slide h2, .slide h3, .slide h4, .slide p { color: inherit; }
+.on-dark .eyebrow { color: var(--gig-lime); }
+.on-dark .section-num { color: var(--gig-lime); }

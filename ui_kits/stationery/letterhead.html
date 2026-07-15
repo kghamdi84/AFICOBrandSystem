@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- @dsCard group="Stationery" name="Letterhead (approved)" subtitle="Exact reproduction — mm-positioned footer, A4" viewport="794x1123" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFICO · Letterhead</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  html, body { margin: 0; background: var(--afico-gray-20); }
+  @page { size: A4; margin: 0; }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+  .sheet { position: relative; width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden; box-sizing: border-box; }
+  /* footer typography: EN 7pt, AR ~6pt, color #58595B, separators red */
+  .f { position: absolute; white-space: nowrap; font-family: var(--font-body); font-size: 7pt; color: var(--afico-text); line-height: 1; }
+  .ar { font-family: var(--font-arabic); font-size: 6pt; direction: rtl; }
+  .sep { color: var(--afico-red); }
+</style>
+</head>
+<body>
+<div class="sheet" data-screen-label="Letterhead">
+  <!-- header: AFICO logo top-left, per approved artwork -->
+  <img src="../../assets/logo/AFICO_Logo_EN.png" alt="AFICO" style="position:absolute; top:11.6mm; left:12.7mm; width:40mm;">
+
+  <!-- letter body area — central area stays white and empty -->
+  <div style="position:absolute; left:13.9mm; right:14.3mm; top:45mm; bottom:50mm; color:var(--afico-ink-3); font-size:11px;">
+    [letter body]
+  </div>
+
+  <!-- ══ FOOTER — absolute mm positions per approved artwork ══ -->
+
+  <!-- 1 · left company-information block (X 13.9mm) -->
+  <b class="f" style="left:13.9mm; top:254.2mm; font-weight:700;">Arabian Fiberglass Insulation Company (L.L.C)</b>
+  <span class="f" style="left:13.9mm; top:258.3mm;">A Subsidary of Gulf Insulation Group</span>
+  <span class="f ar" style="left:13.9mm; top:262.4mm; direction:ltr;">إحدى شركات مجموعة العزل الخليجية</span>
+  <span class="f" style="left:13.9mm; top:266.5mm;">Paid Up Capital 25 Million SAR</span>
+  <span class="f ar" style="left:13.9mm; top:270.6mm; direction:ltr;">رأس المال المدفوع ٢٥ مليون ريال سعودي</span>
+  <b class="f" style="left:13.9mm; top:283.1mm; font-weight:700; color:var(--afico-red);">afico.com.sa</b>
+
+  <!-- 2 · center bilingual information block (anchor X 80mm) -->
+  <b class="f ar" style="left:83.2mm; top:253mm; font-weight:700; direction:ltr;">الشركة العربية للمواد العازلة من الفايبر جلاس (ذ.م.م)</b>
+
+  <!-- row 1 · short address -->
+  <span class="f" style="left:83.2mm; top:258.3mm;">National Short Address</span>
+  <span class="f sep" style="left:108.8mm; top:258.3mm;">|</span>
+  <span class="f" style="left:111.5mm; top:258.3mm;">EIDA6581</span>
+  <span class="f sep" style="left:123.2mm; top:258.3mm;">|</span>
+  <span class="f ar" style="left:125.1mm; top:258.3mm; direction:ltr;">العنوان الوطني المختصر</span>
+
+  <!-- row 2 · country (no separators) -->
+  <span class="f" style="left:83.2mm; top:262.4mm;">Kingdom of Saudi Arabia</span>
+  <span class="f ar" style="left:110.8mm; top:262.4mm; direction:ltr;">المملكة العربية السعودية</span>
+
+  <!-- row 3 · commercial registration -->
+  <span class="f" style="left:80.4mm; top:266.5mm;">CR</span>
+  <span class="f sep" style="left:83.7mm; top:266.5mm;">|</span>
+  <span class="f" style="left:88.4mm; top:266.5mm;">7000679725</span>
+  <span class="f sep" style="left:108.8mm; top:266.5mm;">|</span>
+  <span class="f ar" style="left:110.5mm; top:266.5mm; direction:ltr;">السجل التجاري</span>
+
+  <!-- row 4 · telephone -->
+  <span class="f" style="left:80mm; top:270.6mm;">T</span>
+  <span class="f sep" style="left:83.7mm; top:270.6mm;">|</span>
+  <span class="f" style="left:87.1mm; top:270.6mm;">+966 13 331 3333</span>
+  <span class="f sep" style="left:108.8mm; top:270.6mm;">|</span>
+  <span class="f ar" style="left:110.5mm; top:270.6mm; direction:ltr;">هاتف</span>
+
+  <!-- row 5 · email -->
+  <span class="f" style="left:80mm; top:274.7mm;">E</span>
+  <span class="f sep" style="left:83.7mm; top:274.7mm;">|</span>
+  <span class="f" style="left:87.7mm; top:274.7mm;">info@afico.com.sa</span>
+  <span class="f sep" style="left:108.8mm; top:274.7mm;">|</span>
+  <span class="f ar" style="left:110.5mm; top:274.7mm; direction:ltr;">البريد الإلكتروني</span>
+
+  <!-- 3 · lower-right GIG endorsement (official lockup incl. "A Subsidiary of") -->
+  <img src="../../assets/logo/GIG_Sub_Colored.png" alt="A Subsidiary of Gulf Insulation Group"
+       style="position:absolute; right:14.3mm; top:265.7mm; width:40mm; height:auto;">
+</div>
+</body>
+</html>

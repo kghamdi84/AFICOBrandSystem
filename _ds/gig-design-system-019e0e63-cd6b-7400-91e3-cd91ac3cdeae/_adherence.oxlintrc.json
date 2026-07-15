@@ -1,0 +1,217 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "deck-stage.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Neo Sans Arabic|Neo Sans Arabic Ultra|29LT Zawi|Helvetica Neue GIG))/i]",
+        "message": "Font not provided by the design system. Available: Neo Sans Arabic, Neo Sans Arabic Ultra, 29LT Zawi, Helvetica Neue GIG."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--accent",
+      "--accent-strong",
+      "--bg",
+      "--bg-dark",
+      "--border",
+      "--border-on-dark",
+      "--dur-base",
+      "--dur-fast",
+      "--dur-slow",
+      "--ease-emphasised",
+      "--ease-standard",
+      "--fg",
+      "--fg-muted",
+      "--fg-on-dark",
+      "--font-arabic",
+      "--font-body",
+      "--font-display",
+      "--font-system",
+      "--fs-12",
+      "--fs-14",
+      "--fs-16",
+      "--fs-18",
+      "--fs-20",
+      "--fs-24",
+      "--fs-28",
+      "--fs-32",
+      "--fs-40",
+      "--fs-48",
+      "--fs-56",
+      "--fs-72",
+      "--fs-96",
+      "--gig-deep-bg",
+      "--gig-green",
+      "--gig-green-soft",
+      "--gig-green-tint",
+      "--gig-ink",
+      "--gig-ink-2",
+      "--gig-ink-3",
+      "--gig-lime",
+      "--gig-line",
+      "--gig-paper",
+      "--gig-ribbon",
+      "--gig-surface",
+      "--gig-surface-alt",
+      "--gig-teal",
+      "--gig-teal-08",
+      "--gig-teal-15",
+      "--gig-teal-70",
+      "--gig-teal-85",
+      "--gig-teal-95",
+      "--link",
+      "--link-on-dark",
+      "--r-0",
+      "--r-12",
+      "--r-16",
+      "--r-2",
+      "--r-4",
+      "--r-8",
+      "--r-pill",
+      "--s-12",
+      "--s-16",
+      "--s-2",
+      "--s-20",
+      "--s-24",
+      "--s-32",
+      "--s-4",
+      "--s-40",
+      "--s-48",
+      "--s-6",
+      "--s-64",
+      "--s-8",
+      "--s-96",
+      "--shadow-1",
+      "--shadow-2",
+      "--shadow-3",
+      "--shadow-glow-lime"
+    ],
+    "tokenKinds": {
+      "--gig-teal": "color",
+      "--gig-green": "color",
+      "--gig-lime": "color",
+      "--gig-teal-95": "color",
+      "--gig-teal-85": "color",
+      "--gig-teal-70": "color",
+      "--gig-teal-15": "color",
+      "--gig-teal-08": "color",
+      "--gig-green-soft": "color",
+      "--gig-green-tint": "color",
+      "--gig-ink": "color",
+      "--gig-ink-2": "color",
+      "--gig-ink-3": "color",
+      "--gig-line": "color",
+      "--gig-surface": "color",
+      "--gig-surface-alt": "color",
+      "--gig-paper": "color",
+      "--bg": "color",
+      "--bg-dark": "color",
+      "--fg": "color",
+      "--fg-on-dark": "color",
+      "--fg-muted": "color",
+      "--accent": "color",
+      "--accent-strong": "color",
+      "--link": "color",
+      "--link-on-dark": "color",
+      "--border": "color",
+      "--border-on-dark": "color",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--font-arabic": "font",
+      "--font-system": "font",
+      "--fs-12": "spacing",
+      "--fs-14": "spacing",
+      "--fs-16": "spacing",
+      "--fs-18": "spacing",
+      "--fs-20": "spacing",
+      "--fs-24": "spacing",
+      "--fs-28": "spacing",
+      "--fs-32": "spacing",
+      "--fs-40": "spacing",
+      "--fs-48": "spacing",
+      "--fs-56": "spacing",
+      "--fs-72": "spacing",
+      "--fs-96": "spacing",
+      "--s-2": "spacing",
+      "--s-4": "spacing",
+      "--s-6": "spacing",
+      "--s-8": "spacing",
+      "--s-12": "spacing",
+      "--s-16": "spacing",
+      "--s-20": "spacing",
+      "--s-24": "spacing",
+      "--s-32": "spacing",
+      "--s-40": "spacing",
+      "--s-48": "spacing",
+      "--s-64": "spacing",
+      "--s-96": "spacing",
+      "--r-0": "spacing",
+      "--r-2": "spacing",
+      "--r-4": "spacing",
+      "--r-8": "spacing",
+      "--r-12": "spacing",
+      "--r-16": "spacing",
+      "--r-pill": "spacing",
+      "--shadow-1": "shadow",
+      "--shadow-2": "shadow",
+      "--shadow-3": "shadow",
+      "--shadow-glow-lime": "shadow",
+      "--gig-ribbon": "other",
+      "--gig-deep-bg": "color",
+      "--ease-standard": "other",
+      "--ease-emphasised": "other",
+      "--dur-fast": "other",
+      "--dur-base": "other",
+      "--dur-slow": "other"
+    },
+    "fontFamilies": [
+      "29LT Zawi",
+      "Helvetica Neue GIG",
+      "Neo Sans Arabic",
+      "Neo Sans Arabic Ultra"
+    ]
+  }
+}
