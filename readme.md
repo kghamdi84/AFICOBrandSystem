@@ -27,7 +27,7 @@ The 2008 source predates GIG ownership. These rules are binding on every output:
 | `components/core|forms|feedback/` | Reusable React primitives |
 | `slides/` | Sample deck slides (1280×720) |
 | `ui_kits/stationery/` | Letterhead — APPROVED FINAL (2026-07-15): A4, mm-positioned bilingual footer, 4.1mm line grid, GIG endorsement lockup. Do not alter without new approval. |
-| `ui_kits/literature/` | ✅ APPROVED FINAL (2026-07-15) — canonical datasheet template. Technical datasheet (approved red/yellow header system) |
+| `ui_kits/literature/` | ✅ APPROVED FINAL (2026-07-16, v2: 4-page document, gray header with red/yellow accent bars, drawings page) — canonical datasheet template. Technical datasheet (approved red/yellow header system) |
 | `assets/reference/` | Approved FDW datasheet renders (design source of truth) |
 | `fonts/` | Neo Sans Arabic (6 weights) + Neo Sans Medium |
 | `SKILL.md` | Cross-compatible skill file |
